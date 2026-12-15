@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+venv*/
+uploads/
+recordings/
+apps.json
+macros.json
+cert.pem
+key.pem
+_srv.log
+_p.js
+_c.txt
+.env
