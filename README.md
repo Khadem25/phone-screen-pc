@@ -6,6 +6,10 @@ Everything runs from a single Python file on your own computer.
 
 > اردو میں سمجھنے کے لیے نیچے **اردو گائیڈ** دیکھیں۔
 
+![Phone remote controlling a Windows PC](screenshot.png)
+
+*A phone browser controlling a Windows PC — live screen, mouse/keyboard, Urdu buttons.*
+
 ---
 
 ## What it can do
