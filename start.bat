@@ -5,6 +5,8 @@ echo ============================================
 echo   PC Screen on Phone - شروع ہو رہا ہے
 echo ============================================
 set PY=
+rem ==== پاس ورڈ یہاں بدلیں (اپنا مضبوط پاس ورڈ رکھیں) ====
+set PCSCREEN_PASSWORD=1234
 where python >nul 2>nul && set PY=python
 if "%PY%"=="" (
   if exist "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" set PY=%LOCALAPPDATA%\Programs\Python\Python313\python.exe
