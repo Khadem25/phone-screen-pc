@@ -9,6 +9,9 @@ from urllib.parse import urlparse, parse_qs, unquote
 
 PASSWORD = os.environ.get("PCSCREEN_PASSWORD", "1234")
 
+# Hide console windows of helper processes (ffmpeg etc.) on Windows
+NOWIN = 0x08000000 if os.name == "nt" else 0
+
 
 def check_auth(handler):
     if handler.path.startswith("/login"):
@@ -316,7 +319,7 @@ def grab_jpeg(width=0, qv=3):
     if vf:
         cmd += ["-vf", vf]
     cmd += ["-q:v", str(qv), "-f", "mjpeg", "pipe:1"]
-    return subprocess.run(cmd, capture_output=True, timeout=45).stdout
+    return subprocess.run(cmd, capture_output=True, timeout=45, creationflags=NOWIN).stdout
 
 
 def capture_loop():
@@ -340,7 +343,7 @@ def capture_loop():
             if vf:
                 cmd += ["-vf", vf]
             cmd += ["-q:v", str(qv), "-f", "mjpeg", "pipe:1"]
-            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=0)
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, bufsize=0, creationflags=NOWIN)
             cur = key
             buf = b""
         try:
@@ -493,7 +496,7 @@ def stats():
 def addresses():
     out = {"tailscale": "", "lan": ""}
     try:
-        for line in subprocess.run(["ipconfig"], capture_output=True, text=True, timeout=10).stdout.splitlines():
+        for line in subprocess.run(["ipconfig"], capture_output=True, text=True, timeout=10, creationflags=NOWIN).stdout.splitlines():
             s = line.strip()
             if s.startswith("IPv4"):
                 ip = s.split(":")[-1].strip()
@@ -727,7 +730,7 @@ def rec_start():
     cmd = ["ffmpeg", "-loglevel", "error", "-y", "-f", "gdigrab", "-framerate", "12",
            "-i", "desktop", "-c:v", "libx264", "-preset", "ultrafast", "-crf", "27",
            "-pix_fmt", "yuv420p", "-movflags", "+faststart", path]
-    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=NOWIN)
     state["rec"] = {"proc": p, "path": path, "t": time.time()}
     return True
 
@@ -755,9 +758,9 @@ def audio_default(mode, sub=""):
     """get current default playback name, or set it by substring."""
     try:
         if mode == "get":
-            r = subprocess.run([AUDIO_PY, AUDIO_DEF, "get"], capture_output=True, text=True, timeout=25)
+            r = subprocess.run([AUDIO_PY, AUDIO_DEF, "get"], capture_output=True, text=True, timeout=25, creationflags=NOWIN)
             return r.stdout.strip()
-        r = subprocess.run([AUDIO_PY, AUDIO_DEF, "set", sub], capture_output=True, text=True, timeout=25)
+        r = subprocess.run([AUDIO_PY, AUDIO_DEF, "set", sub], capture_output=True, text=True, timeout=25, creationflags=NOWIN)
         return r.stdout.strip()
     except Exception:
         return ""
@@ -775,7 +778,7 @@ def mic_start(rate, out="speakers"):
         audio_default("set", "CABLE Input")
         dev = ""  # play to default (= CABLE Input)
     p = subprocess.Popen([AUDIO_PY, MIC_PLAY, str(rate), dev], stdin=subprocess.PIPE,
-                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, bufsize=0)
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, bufsize=0, creationflags=NOWIN)
     state["mic"] = p
     state["mic_mode"] = out
     state["mic_bytes"] = 0
@@ -1683,7 +1686,7 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "audio/mpeg")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        proc = subprocess.Popen([AUDIO_PY, AUDIO_SRC], stdout=subprocess.PIPE, bufsize=0)
+        proc = subprocess.Popen([AUDIO_PY, AUDIO_SRC], stdout=subprocess.PIPE, bufsize=0, creationflags=NOWIN)
         try:
             while True:
                 chunk = proc.stdout.read(2048)
