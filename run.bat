@@ -6,6 +6,10 @@ if not exist venv-audio\Scripts\python.exe (
   pause
   exit /b
 )
-echo Server: http://127.0.0.1:8089/  aur https://<tailscale-ip>:8443/
-venv-audio\Scripts\python.exe pc_screen.py
-pause
+if exist venv-audio\Scripts\pythonw.exe (
+  start "" "venv-audio\Scripts\pythonw.exe" tray.py
+) else (
+  start "" /min venv-audio\Scripts\python.exe pc_screen.py
+)
+timeout /t 2 >nul
+exit /b

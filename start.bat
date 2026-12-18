@@ -19,7 +19,12 @@ if "%PY%"=="" (
 echo ضروری حصے چیک ہو رہے ہیں (پہلی بار انٹرنیٹ چاہیے)...
 %PY% -c "import pycaw" 2>nul || %PY% -m pip install --quiet comtypes pycaw
 echo سرور شروع ہو رہا ہے...
-start "" /min %PY% pc_screen.py
+if exist "venv-audio\Scripts\pythonw.exe" (
+  venv-audio\Scripts\python.exe -c "import pystray, PIL" 2>nul || venv-audio\Scripts\python.exe -m pip install --quiet pystray pillow
+  start "" "venv-audio\Scripts\pythonw.exe" tray.py
+) else (
+  start "" /min %PY% pc_screen.py
+)
 timeout /t 4 >nul
 echo.
 echo اب فون یا دوسرے کمپیوٹر کے براؤزر میں یہ لنک کھولیں:

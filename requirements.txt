@@ -1,3 +1,6 @@
 # Optional extras. The core app only needs the Python standard library + FFmpeg.
 pycaw>=20240210 ; sys_platform == "win32"
 comtypes>=1.2.0 ; sys_platform == "win32"
+# Tray icon launcher (tray.py) - no taskbar window.
+pystray>=0.19 ; sys_platform == "win32"
+pillow>=10.0 ; sys_platform == "win32"

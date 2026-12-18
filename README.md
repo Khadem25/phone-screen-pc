@@ -50,6 +50,15 @@ Everything runs from a single Python file on your own computer.
 3. On the phone open: `http://<PC-IP>:8089/`
 4. Type the password — default **`1234`**.
 
+**Tray icon (no taskbar window).** `run.bat` (and `start.bat`) start
+`tray.py` through `pythonw.exe`, so nothing sits on the taskbar. A small blue
+monitor icon appears in the Windows notification area (under the `^` chevron
+at first — drag it onto the taskbar if you want it always visible). Click it to
+open the control page on the PC; right-click for *Open control page*,
+*Copy phone link*, *Show links* and *Quit PC Screen*.
+To start it automatically with Windows, put a shortcut to
+`venv-audio\Scripts\pythonw.exe tray.py` in `shell:startup`.
+
 Change the password before you use this on any network:
 
 ```bat
@@ -142,6 +151,8 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout key.pem -out cert.pem -days 36
 1. یہ فولڈر کاپی کریں۔
 2. `start.bat` پر ڈبل کلک کریں۔
 3. فون پر وہی لنک کھولیں جو ونڈو میں لکھا آئے گا (مثلاً `http://100.x.x.x:8089/`)
+
+**ٹرے آئیکون:** سرور اب پیچھے خاموشی سے چلتا ہے — ٹاسک بار پر کوئی ونڈو نہیں۔ نیچے نوٹیفکیشن ایریا میں `^` (چھوٹا تیر) پر کلک کریں تو **نیلا مانیٹر آئیکون** نظر آئے گا۔ اس پر کلک کریں تو کمپیوٹر پر کنٹرول صفحہ کھل جائے گا، دائیں کلک سے «Copy phone link»، «Show links» یا «Quit PC Screen» ملے گا۔ اگر آئیکون ہمیشہ نظر آنا چاہیے تو اسے `^` والی فہرست سے پکڑ کر ٹاسک بار پر چھوڑ دیں۔ ونڈوز کے ساتھ خود چلانے کے لیے `shell:startup` فولڈر میں `venv-audio\Scripts\pythonw.exe tray.py` کا شارٹ کٹ رکھیں (startup میں پہلے سے موجود ہے)۔
 4. پاس ورڈ ڈالیں — پہلے سے `1234` ہے۔ اسے بدلنا ضروری ہے:
 
 ```bat

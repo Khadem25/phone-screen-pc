@@ -8,6 +8,8 @@ macros.json
 cert.pem
 key.pem
 _srv.log
+_srv.err.log
+tray.log
 _p.js
 _c.txt
 .env
